@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P.I.A.P — Assistente Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="marca" aria-hidden="true"></div>
+      <div class="brand-text">
+        <span class="nome">P.I.A.P</span>
+        <span class="tagline">Assistente Virtual</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn inicio" type="button" aria-label="Voltar ao início">
+        <span class="nav-icon">🏠</span> Início
+      </button>
+      <button class="nav-btn biblioteca" type="button" aria-label="Abrir biblioteca">
+        <span class="nav-icon">📚</span> Biblioteca
+      </button>
+      <button class="nav-btn project" type="button" aria-label="Ver dados salvos">
+        <span class="nav-icon">🗂️</span> Dados
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span> Online
+    </div>
+  </aside>
+
+  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <main class="main">
+    <div class="chat-shell">
+
+      <!-- Área do robô -->
+      <div class="robot-area">
+        <button class="robo" type="button" aria-label="Fazer o robô falar"></button>
+        <div class="robot-glow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Histórico de conversa -->
+      <div class="chat-log resposta" aria-live="polite"></div>
+
+      <!-- Barra de entrada -->
+      <div class="input-bar">
+        <input type="text" class="pergunta" placeholder="Digite sua pergunta..." aria-label="Sua pergunta">
+        <button class="enviar" type="button" aria-label="Enviar pergunta">➤</button>
+      </div>
+
+    </div>
+
+    <!-- Botão + e área extra -->
+    <button class="mais" type="button" aria-label="Mais opções">+</button>
+    <div class="Area-extra escondido" id="extra">
+      <button class="amigo" type="button">Modo I.A</button>
+      <button class="arquivos" type="button">Arquivos</button>
+    </div>
+  </main>
+
+  <!-- ===== MODAL BIBLIOTECA ===== -->
+  <div class="modal-backdrop escondido" id="backdrop-biblioteca"></div>
+  <div class="retangulo-cinza escondido" role="dialog" aria-modal="true" aria-labelledby="titulo-biblioteca">
+    <div class="modal-header">
+      <h2 id="titulo-biblioteca">📚 Adicionar conhecimento</h2>
+      <button class="fechar-modal" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="field">
+        <span>Palavra-chave</span>
+        <input type="text" class="nova-pergunta" placeholder="Ex: git, python, regex...">
+      </label>
+      <label class="field">
+        <span>Resposta</span>
+        <input type="text" class="nova-resposta" placeholder="Digite a resposta para essa palavra...">
+      </label>
+      <button class="salvar-conhecimento" type="button">Salvar Resposta</button>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DADOS ===== -->
+  <div class="modal-backdrop escondido" id="backdrop-dados"></div>
+  <div class="tela-dados escondido" role="dialog" aria-modal="true" aria-labelledby="titulo-dados">
+    <div class="modal-header">
+      <h2 id="titulo-dados">🗂️ Dados Salvos</h2>
+      <button class="fechar-dados" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div class="lista-dados"></div>
+    <button class="apagar-tudo" type="button">Apagar Tudo</button>
+  </div>
+
+</body>
+</html>
